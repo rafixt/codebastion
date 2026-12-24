@@ -1,0 +1,23 @@
+CodeBastion Loader License
+
+Copyright (c) 2026 RAFIxT / HOST NEED. All rights reserved.
+
+The CodeBastion loader extension binaries and installer in this repository
+are free to download, install and use on any server for the purpose of
+running CodeBastion-protected PHP files.
+
+You may not:
+- reverse engineer, decompile or disassemble the loader binaries;
+- use the loader to extract, decode or recover the source code of
+  protected files;
+- redistribute modified versions of the loader;
+- remove or alter any copyright or license notices.
+
+The CodeBastion encoder is not part of this repository and is not licensed
+for public use.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+THE USE OF THE SOFTWARE.
