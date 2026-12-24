@@ -2,7 +2,8 @@
 # CodeBastion loader installer (run as root).
 # Installs codebastion.so for every PHP version found (ea-php, alt-php, system PHP).
 set -u
-BASE="${CODEBASTION_BASE:-https://raw.githubusercontent.com/rafixt/codebastion/main/loaders}"
+BASE="${CODEBASTION_BASE:-https://raw.githubusercontent.com/rafixt/codebastion/main/php/loaders}"
+FALLBACK="https://raw.githubusercontent.com/rafixt/codebastion/main/loaders"
 fail=0; ok=0
 install_for() {
   local phpbin="$1"
@@ -20,7 +21,7 @@ install_for() {
   esac
   [ -n "$extdir" ] && [ -d "$extdir" ] || { echo "SKIP $phpbin (no extension dir)"; return; }
   local tmp; tmp=$(mktemp)
-  if ! curl -fsSL "$BASE/codebastion-php${ver}.so" -o "$tmp"; then
+  if ! curl -fsSL "$BASE/codebastion-php${ver}.so" -o "$tmp" 2>/dev/null && ! curl -fsSL "$FALLBACK/codebastion-php${ver}.so" -o "$tmp"; then
     echo "SKIP PHP $ver (no loader build)"; rm -f "$tmp"; return
   fi
   cp "$tmp" "$extdir/codebastion.so"; chmod 644 "$extdir/codebastion.so"; rm -f "$tmp"
