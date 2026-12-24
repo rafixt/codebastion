@@ -10,6 +10,13 @@ uninstall_for() {
   ver=$("$phpbin" -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null) || return
   extdir=$("$phpbin" -r 'echo ini_get("extension_dir");' 2>/dev/null)
   inidir=$("$phpbin" --ini 2>/dev/null | awk -F': ' '/Scan for additional/{print $2}')
+  # Web server scan dir can differ from CLI (EasyApache/CloudLinux):
+  case "$phpbin" in
+    /opt/cpanel/ea-php*/root/usr/bin/php)
+      inidir="$(echo "$phpbin" | sed 's|/usr/bin/php$|/etc/php.d|')" ;;
+    /opt/alt/php*/usr/bin/php)
+      inidir="$(echo "$phpbin" | sed 's|/usr/bin/php$|/etc/php.d|')" ;;
+  esac
   local did=0
   if [ -n "$extdir" ] && [ -f "$extdir/codebastion.so" ]; then
     rm -f "$extdir/codebastion.so"; did=1
