@@ -4,24 +4,22 @@ Run CodeBastion-protected PHP and Python files. Protected files run
 normally, but their source code is not readable. This repository provides
 the free **loader** for each language; the encoder is private.
 
-## PHP
+## Install (PHP + Python, one command)
 
-Install for every PHP version on a cPanel, CloudLinux or VPS server
-(one command, as root):
+Installs both loaders: PHP for every PHP version on a cPanel, CloudLinux
+or VPS server, and the Python loader for python3 (as root):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rafixt/codebastion/main/install.sh | sudo bash
 ```
 
-Details: [php/README.md](php/README.md)
-
-## Python
+Python only:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rafixt/codebastion/main/python/install.sh | bash
 ```
 
-Details: [python/README.md](python/README.md)
+Details: [php/README.md](php/README.md) · [python/README.md](python/README.md)
 
 ## Layout
 

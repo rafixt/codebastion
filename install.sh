@@ -1,6 +1,6 @@
 #!/bin/bash
 # CodeBastion loader installer (run as root).
-# Installs codebastion.so for every PHP version found (ea-php, alt-php, system PHP).
+# Installs BOTH loaders: PHP (every ea-php/alt-php/system PHP found) and Python (python3).
 set -u
 BASE="${CODEBASTION_BASE:-https://raw.githubusercontent.com/rafixt/codebastion/main/php/loaders}"
 FALLBACK="https://raw.githubusercontent.com/rafixt/codebastion/main/loaders"
@@ -39,4 +39,11 @@ for p in /opt/cpanel/ea-php*/root/usr/bin/php /opt/alt/php*/usr/bin/php /usr/bin
 done
 command -v cagefsctl >/dev/null && cagefsctl --force-update >/dev/null 2>&1 && cagefsctl --remount-all >/dev/null 2>&1
 echo "CodeBastion enabled for $ok PHP version(s)."
+# Python loader (best effort: skipped if python3 or a matching build is missing)
+if command -v python3 >/dev/null; then
+  echo "Installing CodeBastion Python loader..."
+  curl -fsSL https://raw.githubusercontent.com/rafixt/codebastion/main/python/install.sh | bash || echo "SKIP Python loader (no build for this Python version yet)"
+else
+  echo "SKIP Python loader (python3 not found)"
+fi
 [ "$ok" -gt 0 ]
