@@ -24,6 +24,15 @@ php -m | grep -i codebastion
 php -r "echo codebastion_version();"
 ```
 
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rafixt/codebastion/main/uninstall.sh | sudo bash
+```
+
+This removes the loader from every PHP version. Websites that do not use
+CodeBastion-protected files are not affected.
+
 ## Protected files
 
 Protected files are binary. Upload them as binary — never open or edit them
