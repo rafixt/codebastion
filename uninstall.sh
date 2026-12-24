@@ -33,4 +33,8 @@ for p in /opt/cpanel/ea-php*/root/usr/bin/php /opt/alt/php*/usr/bin/php /usr/bin
 done
 command -v cagefsctl >/dev/null && cagefsctl --force-update >/dev/null 2>&1 && cagefsctl --remount-all >/dev/null 2>&1
 echo "CodeBastion removed from $removed PHP version(s)."
-echo "Restart Apache / LiteSpeed / PHP-FPM to finish."
+if [ -x /scripts/restartsrv_apache_php_fpm ]; then
+  /scripts/restartsrv_apache_php_fpm >/dev/null 2>&1 && echo "PHP-FPM restarted."
+else
+  echo "Restart Apache / LiteSpeed / PHP-FPM to finish."
+fi
