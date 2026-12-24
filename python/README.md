@@ -39,3 +39,8 @@ date, and carry a hidden customer watermark.
 
 Encoding is done by the CodeBastion owner only. Contact the owner to get
 your Python files protected.
+
+## Version 1.1.0
+
+Adds online license check (72-hour grace cache), IP lock, and
+anti-debug/anti-dump protection. Old protected files keep working.

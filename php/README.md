@@ -50,3 +50,8 @@ asking the hosting provider to install CodeBastion.
 | cPanel / WHM (EasyApache) | 7.4, 8.0–8.6 |
 | CloudLinux (alt-php) | 7.4, 8.0–8.6 |
 | Linux VPS | 7.4, 8.0–8.6 |
+
+## Version 1.1.0
+
+Adds online license check (72-hour grace cache), IP lock, and
+anti-debug/anti-dump protection. Old protected files keep working.

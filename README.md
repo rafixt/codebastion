@@ -29,3 +29,13 @@ Details: [php/README.md](php/README.md) · [python/README.md](python/README.md)
 | `python/` | Python loader builds, installer |
 
 Checksums for all loader binaries are in `SHA256SUMS.txt`.
+
+## Loader 1.1.0 features
+
+- **License check:** protected files can carry a license ID; the loader
+  checks it online at runtime (72-hour grace cache if the license server
+  is briefly unreachable; a disabled license stops the file).
+- **IP lock:** a file can be locked to specific server IPs.
+- **Anti-debug:** loaders refuse to run under a tracer/debugger and
+  disable core dumps. This raises the bar; it is not unbreakable against
+  root or a patched loader.
