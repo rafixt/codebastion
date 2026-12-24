@@ -38,8 +38,6 @@ asking the hosting provider to install CodeBastion.
 
 | Platform | PHP versions |
 | --- | --- |
-| cPanel / WHM (EasyApache) | 8.3 |
-| CloudLinux (alt-php) | 8.3 |
-| Linux VPS | 8.3 |
-
-More PHP versions are being added.
+| cPanel / WHM (EasyApache) | 7.4, 8.0–8.6 |
+| CloudLinux (alt-php) | 7.4, 8.0–8.6 |
+| Linux VPS | 7.4, 8.0–8.6 |
